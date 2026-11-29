@@ -83,10 +83,10 @@ function Home() {
         }
         const done = read + failed;
         setProgress(Math.round((done / usable.length) * 100));
-        setNote(`Batch ${done} of ${usable.length} \u00b7 ${tally.hits.size.toLocaleString()} unique so far`);
+        setNote(`Batch ${done} of ${usable.length} · ${tally.hits.size.toLocaleString()} unique so far`);
         await new Promise((resolve) => setTimeout(resolve, 0));
       }
-      setNote("Classifying the merged list\u2026");
+      setNote("Classifying the merged list…");
       const report = await finishReport(tally, read, (done, total) => {
         if (total > 0) setProgress(Math.round((done / total) * 100));
         setNote(`Classifying ${done.toLocaleString()} of ${total.toLocaleString()}`);
@@ -135,7 +135,7 @@ function Home() {
         done += 1;
         if (done % 8 === 0 || done === domains.length) {
           setProgress(Math.round((done / domains.length) * 100));
-          setNote(`Mail servers ${done.toLocaleString()} of ${domains.length.toLocaleString()} \u00b7 $0`);
+          setNote(`Mail servers ${done.toLocaleString()} of ${domains.length.toLocaleString()} · $0`);
           setMx({ ...found });
           await new Promise((resolve) => setTimeout(resolve, 0));
         }
@@ -222,7 +222,7 @@ function Home() {
               disabled={!report || busy}
               onClick={() => void checkMailServers()}
             >
-              Check mail servers \u00b7 free
+              Check mail servers · free
             </button>
             <button
               type="button"
@@ -288,10 +288,10 @@ function Home() {
                     <span className="truncate">{row.email}</span>
                     <span className="shrink-0 text-muted">
                       {row.kind}
-                      {row.role ? " \u00b7 role" : ""}
-                      {mx[row.domain] === "yes" ? " \u00b7 mx" : ""}
-                      {mx[row.domain] === "no" ? " \u00b7 no mx" : ""}
-                      {row.hits > 1 ? ` \u00b7 \u00d7${row.hits}` : ""}
+                      {row.role ? " · role" : ""}
+                      {mx[row.domain] === "yes" ? " · mx" : ""}
+                      {mx[row.domain] === "no" ? " · no mx" : ""}
+                      {row.hits > 1 ? ` · ×${row.hits}` : ""}
                     </span>
                   </li>
                 ))}
@@ -304,7 +304,7 @@ function Home() {
                 {report.domains.slice(0, 200).map((domain) => (
                   <li key={domain.domain} className="flex items-center justify-between gap-3 border-b border-line py-2">
                     <span className="truncate">{domain.domain}</span>
-                    <span className="shrink-0 text-muted">{domain.kind} \u00b7 {domain.unique.toLocaleString()}</span>
+                    <span className="shrink-0 text-muted">{domain.kind} · {domain.unique.toLocaleString()}</span>
                   </li>
                 ))}
               </ul>
